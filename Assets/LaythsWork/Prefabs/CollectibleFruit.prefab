@@ -101,6 +101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b647378b18e08514e9fbd130a01d5ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleFruit
-  rotationSpeed: 100
+  rotationSpeed: 180
   floatSpeed: 3
   floatHeight: 0.15
+  popHeight: 2.5
+  popDuration: 1

@@ -69,7 +69,10 @@ public class CollectibleFruit : MonoBehaviour
         if (other.GetComponentInParent<PlayerMovement>() != null)
         {
             collected = true;
-            Debug.Log("Fruit collected!");
+            if (FruitCounter.Instance != null)
+        {
+            FruitCounter.Instance.AddFruit();
+        }
             Destroy(gameObject);
         }
     }
