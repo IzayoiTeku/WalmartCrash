@@ -22,6 +22,6 @@ public class FruitCounter : MonoBehaviour
 
     private void UpdateCounter()
     {
-        counterText.text = "Fruit: " + fruitCount;
+        counterText.text = "× " + fruitCount;
     }
 }
