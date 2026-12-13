@@ -3429,6 +3429,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FruitCounter
   counterText: {fileID: 371961773}
+  fruitIcon: {fileID: 319356169}
 --- !u!1 &915022901
 GameObject:
   m_ObjectHideFlags: 0
