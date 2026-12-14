@@ -19,10 +19,22 @@ public class PlayerRespawn : MonoBehaviour
     {
         if (rb.position.y < fallHeight)
         {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.position = spawnPosition;
-            rb.rotation = spawnRotation;
+            Respawn();
         }
+    }
+
+    public void SetCheckpoint(Vector3 newPosition)
+    {
+        spawnPosition = newPosition;
+        Debug.Log("Checkpoint reached!");
+    }
+
+    public void Respawn()
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        rb.position = spawnPosition;
+        rb.rotation = spawnRotation;
     }
 }
