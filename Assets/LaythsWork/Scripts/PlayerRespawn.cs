@@ -23,6 +23,12 @@ public class PlayerRespawn : MonoBehaviour
         }
     }
 
+    public void SetCheckpoint(Vector3 newPosition)
+    {
+        spawnPosition = newPosition;
+        Debug.Log("Checkpoint reached!");
+    }
+
     public void Respawn()
     {
         rb.linearVelocity = Vector3.zero;
@@ -30,7 +36,5 @@ public class PlayerRespawn : MonoBehaviour
 
         rb.position = spawnPosition;
         rb.rotation = spawnRotation;
-
-        Debug.Log("Player died!");
     }
 }
