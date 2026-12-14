@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
     }
     public void Play()
     {
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene("Layth_Level");
     }
     public void ExitGame()
     {
