@@ -10,9 +10,9 @@ public class SceneManagement : MonoBehaviour
     public GameObject MainObject;
     public GameObject HTPObject;
     public GameObject CreditsObject;
-    public GameObject PauseObject;
-    public GameObject WinObject;
-    public GameObject LoseObject;
+    //public GameObject PauseObject;
+    //public GameObject WinObject;
+    //public GameObject LoseObject;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,9 +20,9 @@ public class SceneManagement : MonoBehaviour
         MainObject.SetActive(true);
         HTPObject.SetActive(false);
         CreditsObject.SetActive(false);
-        PauseObject.SetActive(false);
-        WinObject.SetActive(false);
-        LoseObject.SetActive(false);
+        //PauseObject.SetActive(false);
+        //WinObject.SetActive(false);
+        //LoseObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -31,23 +31,23 @@ public class SceneManagement : MonoBehaviour
         if(Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             MainObject.SetActive(true);
-            PauseObject.SetActive(true);
+            //PauseObject.SetActive(true);
             HTPObject.SetActive(false);
             CreditsObject.SetActive(false);
-            WinObject.SetActive(false);
-            LoseObject.SetActive(false);
+            //WinObject.SetActive(false);
+            //LoseObject.SetActive(false);
         }
     }
 
-    public void Resume() 
-    {
-        PauseObject.SetActive(false);
-    }
+    // public void Resume() 
+    // {
+    //     PauseObject.SetActive(false);
+    // }
 
-    public void Pause()
-    {
-        PauseObject.SetActive(true);
-    }
+    // public void Pause()
+    // {
+    //     PauseObject.SetActive(true);
+    // }
 
     public void MenuScene()
     {
@@ -56,46 +56,46 @@ public class SceneManagement : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene("TestScene");
+        SceneManager.LoadScene("Layth_Level");
     }
     public void CreditsScene()
     {
         CreditsObject.SetActive(true);
         MainObject.SetActive(false);
-        PauseObject.SetActive(false);
+        //PauseObject.SetActive(false);
         HTPObject.SetActive(false);
-        WinObject.SetActive(false);
-        LoseObject.SetActive(false);
+        //WinObject.SetActive(false);
+        //LoseObject.SetActive(false);
     }
     public void HowToPlayScene()
     {
         HTPObject.SetActive(true);
         CreditsObject.SetActive(false);
         MainObject.SetActive(false);
-        PauseObject.SetActive(false);
-        WinObject.SetActive(false);
-        LoseObject.SetActive(false);
+        //PauseObject.SetActive(false);
+        //WinObject.SetActive(false);
+        //LoseObject.SetActive(false);
     }
     public void ExitGame() 
     {
         Application.Quit();
     }
-    public void WinGame()
-    {
-        WinObject.SetActive(true);
-        CreditsObject.SetActive(false);
-        MainObject.SetActive(false);
-        PauseObject.SetActive(false);
-        HTPObject.SetActive(false);
-        LoseObject.SetActive(false);
-    }
-    public void LoseGame()
-    {
-        LoseObject.SetActive(true);
-        WinObject.SetActive(false);
-        CreditsObject.SetActive(false);
-        MainObject.SetActive(false);
-        PauseObject.SetActive(false);
-        HTPObject.SetActive(false);
-    }
+    // public void WinGame()
+    // {
+    //     WinObject.SetActive(true);
+    //     CreditsObject.SetActive(false);
+    //     MainObject.SetActive(false);
+    //     PauseObject.SetActive(false);
+    //     HTPObject.SetActive(false);
+    //     LoseObject.SetActive(false);
+    // }
+    // public void LoseGame()
+    // {
+    //     LoseObject.SetActive(true);
+    //     WinObject.SetActive(false);
+    //     CreditsObject.SetActive(false);
+    //     MainObject.SetActive(false);
+    //     PauseObject.SetActive(false);
+    //     HTPObject.SetActive(false);
+    // }
 }
