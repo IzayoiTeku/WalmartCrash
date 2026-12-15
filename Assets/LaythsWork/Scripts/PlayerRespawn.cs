@@ -8,9 +8,12 @@ public class PlayerRespawn : MonoBehaviour
     private Vector3 spawnPosition;
     private Quaternion spawnRotation;
 
+    private PlayerLives playerLives;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        playerLives = GetComponent<PlayerLives>();
         spawnPosition = rb.position;
         spawnRotation = rb.rotation;
     }
@@ -19,7 +22,15 @@ public class PlayerRespawn : MonoBehaviour
     {
         if (rb.position.y < fallHeight)
         {
-            Respawn();
+            //Respawn();
+            if(playerLives != null)
+            {
+                playerLives.LoseLife();
+            }
+            else
+            {  
+                Respawn();
+            }
         }
     }
 

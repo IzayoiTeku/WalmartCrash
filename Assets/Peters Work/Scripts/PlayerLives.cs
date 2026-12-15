@@ -31,22 +31,19 @@ public class PlayerLives : MonoBehaviour
         {
             return;
         }
+        isDead = true;
         currentLives--;
+        Debug.Log("Lives: " + currentLives);
         if(currentLives <= 0)
         {
             currentLives = 0;
-            isDead = true;
             gameManager.Lose();
         }
         else
         {
-            isDead = true;
             playerRespawn.Respawn();
             isDead = false;
         }
     }
-    void GameOver()
-    {
-        
-    }
+    
 }
