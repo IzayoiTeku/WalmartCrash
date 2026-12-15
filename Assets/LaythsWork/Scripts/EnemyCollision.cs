@@ -45,8 +45,9 @@ public class EnemyCollision : MonoBehaviour
         }
 
         // Player touches enemy normally
-        PlayerRespawn respawn =
-            player.GetComponent<PlayerRespawn>();
+         PlayerRespawn respawn =
+             player.GetComponent<PlayerRespawn>();
+        
 
         if (respawn != null)
         {
