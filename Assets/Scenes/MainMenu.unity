@@ -1423,7 +1423,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &927509488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2374,7 +2374,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Player - sketchfab/dannilloboy
+  m_text: 'Credits to the Artists
 
 '
   m_isRightToLeft: 0
@@ -3107,6 +3107,9 @@ MonoBehaviour:
   MainObject: {fileID: 216127212}
   HTPObject: {fileID: 1201020148}
   CreditsObject: {fileID: 927509487}
+  PauseObject: {fileID: 0}
+  WinObject: {fileID: 0}
+  LoseObject: {fileID: 0}
 --- !u!4 &1777661662
 Transform:
   m_ObjectHideFlags: 0
