@@ -15,7 +15,6 @@ public class PlayerMovement : MonoBehaviour
     private bool isSpinning = false;
 
     public bool IsSpinning => isSpinning; 
-    //private bool isDead = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -63,16 +62,4 @@ public class PlayerMovement : MonoBehaviour
             //transform.Rotate(0f, spinSpeed, 0f);
         }
     }
-    // public void Die() 
-    // {
-    //     isDead = true;
-
-    //     LivesManager livesManager = FindFirstObjectByType<LivesManager>();
-
-    //     if(livesManager.currentLives > 0)
-    //     {
-    //         Respawn();
-    //     }
-        
-    // }
 }
