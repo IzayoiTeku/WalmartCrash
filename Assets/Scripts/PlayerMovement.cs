@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
-    public float spinSpeed = 360f;
+    public float spinSpeed = 10000f;
     
     private Rigidbody rb;
     private Vector2 moveInput;
