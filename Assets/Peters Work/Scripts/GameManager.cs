@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public GameObject PauseObject;
     public GameObject WinObject;
     public GameObject LoseObject;
+    public GameObject HTPObject;
     public static bool Paused = false;
     private bool GameEnded = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,6 +17,7 @@ public class GameManager : MonoBehaviour
         PauseObject.SetActive(false);
         WinObject.SetActive(false);
         LoseObject.SetActive(false);
+        HTPObject.SetActive(false);
         Time.timeScale = 1f;
         Paused = false;
         GameEnded = false;
@@ -90,6 +92,13 @@ public class GameManager : MonoBehaviour
     public void Play()
     {
         SceneManager.LoadScene("Layth_Level");
+    }
+    public void HowToPlayScene()
+    {
+        GameEnded = true;
+        HTPObject.SetActive(true);
+        PauseObject.SetActive(false);
+        Paused = true;
     }
     public void ExitGame()
     {
