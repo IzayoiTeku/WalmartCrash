@@ -10,6 +10,7 @@ public class FruitCounter : MonoBehaviour
     public RectTransform fruitIcon;
 
     private int fruitCount = 0;
+
     private Coroutine bounceRoutine;
 
     private void Awake()
