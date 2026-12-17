@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         PauseObject.SetActive(true);
+        HTPObject.SetActive(false);
         Time.timeScale = 0f;
         Paused  = true;
     }
@@ -95,10 +96,8 @@ public class GameManager : MonoBehaviour
     }
     public void HowToPlayScene()
     {
-        GameEnded = true;
         HTPObject.SetActive(true);
-        PauseObject.SetActive(false);
-        Paused = true;
+        PauseObject.SetActive(false);  
     }
     public void ExitGame()
     {
