@@ -32,6 +32,10 @@ public class FruitCounter : MonoBehaviour
             bounceRoutine = StartCoroutine(BounceIcon());
         }
     }
+    public int GetFruitCount()
+    {
+        return fruitCount;
+    }
 
     private void UpdateCounter()
     {
