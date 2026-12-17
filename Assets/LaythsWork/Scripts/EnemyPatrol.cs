@@ -4,15 +4,21 @@ public class EnemyPatrol : MonoBehaviour
 {
     public float speed = 2f;
     public float patrolDistance = 3f;
+    public float turnSpeed = 5f;
 
     private Vector3 startPosition;
     private Rigidbody rb;
     private int direction = 1;
 
+    private Animator animator;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponent<Animator>();
         startPosition = rb.position;
+
+        animator.SetBool("isWalking", true);
     }
 
     void FixedUpdate()
@@ -36,5 +42,15 @@ public class EnemyPatrol : MonoBehaviour
         {
             direction *= -1;
         }
+                Vector3 movementDirection = Vector3.right * direction;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(movementDirection);
+
+        rb.MoveRotation(Quaternion.Slerp(
+            rb.rotation,
+            targetRotation,
+            turnSpeed * Time.fixedDeltaTime
+        ));
     }
 }
