@@ -17,6 +17,9 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded = true;
     private bool isSpinning = false;
 
+    public float spinDuration = 0.6f;
+    private Coroutine spinCoroutine;
+
     public bool IsSpinning => isSpinning; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -103,10 +106,18 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Spin(InputAction.CallbackContext context)
     {
-        if(context.performed)
+        if (context.performed && !isSpinning)
         {
-            isSpinning = !isSpinning;
-            //transform.Rotate(0f, spinSpeed, 0f);
+            spinCoroutine = StartCoroutine(SpinAttack());
         }
+        //transform.Rotate(0f, spinSpeed, 0f);
+    }
+    private IEnumerator SpinAttack()
+    {
+        isSpinning = true;
+        yield return new WaitForSeconds(spinDuration);
+
+        isSpinning = false;
+        spinCoroutine = null;
     }
 }
