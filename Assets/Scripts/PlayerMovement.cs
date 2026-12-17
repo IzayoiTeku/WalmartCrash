@@ -8,6 +8,9 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
     public float spinSpeed = 10000f;
+    public float turnSpeed = 12f;
+
+    public Transform cameraTransform;
     
     private Rigidbody rb;
     private Vector2 moveInput;
@@ -20,16 +23,60 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        
+        if(cameraTransform == null && Camera.main != null)
+        {
+            cameraTransform = Camera.main.transform;
+        }
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y);
-        rb.MovePosition(rb.position + movement * moveSpeed * Time.fixedDeltaTime);
-        if(isSpinning)
+        if(cameraTransform == null)
         {
-            transform.Rotate(0f,spinSpeed * Time.deltaTime, 0f);
+            return;
+        }
+        Vector3 forward = cameraTransform.forward;
+        Vector3 right = cameraTransform.right;
+
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+
+        Vector3 movement = forward * moveInput.y + right * moveInput.x;
+
+        // Move player
+        rb.MovePosition(
+            rb.position + movement * moveSpeed * Time.fixedDeltaTime
+        );
+
+        // Rotate player toward movement direction
+        if (movement.sqrMagnitude > 0.01f && !isSpinning)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(movement);
+
+            rb.MoveRotation(
+                Quaternion.Slerp(
+                    rb.rotation,
+                    targetRotation,
+                    turnSpeed * Time.fixedDeltaTime
+                )
+            );
+        }
+
+        // Spin 
+        if (isSpinning)
+        {
+            rb.MoveRotation(
+                rb.rotation * Quaternion.Euler(
+                    0f,
+                    spinSpeed * Time.fixedDeltaTime,
+                    0f
+                )
+            );
         }
     }
     public void Move(InputAction.CallbackContext context)
