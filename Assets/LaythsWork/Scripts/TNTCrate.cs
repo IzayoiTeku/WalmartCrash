@@ -9,6 +9,13 @@ public class TNTCrate : MonoBehaviour
     public Material flashMaterial;
     public GameObject explosionEffect;
 
+    [Header("Sound Effects")]
+    public AudioClip explosionSound;
+
+    [Range(0f, 1f)]
+    public float explosionVolume = 1f;
+
+    [Header("TNT Settings")]
     public float explosionRadius = 4f;
     public float bounceForce = 6f;
     public int countdownSeconds = 3;
@@ -141,7 +148,11 @@ public class TNTCrate : MonoBehaviour
         if (exploded) return;
 
         exploded = true;
+
         StopAllCoroutines();
+
+        // Play explosion sound
+        PlayExplosionSound();
 
         Vector3 center = GetComponent<Collider>().bounds.center;
 
@@ -205,6 +216,32 @@ public class TNTCrate : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+
+    private void PlayExplosionSound()
+    {
+        if (explosionSound == null)
+        {
+            Debug.LogWarning("TNT explosion sound is not assigned!");
+            return;
+        }
+
+        // Create a temporary sound object
+        GameObject soundObject = new GameObject("TNT Explosion Sound");
+
+        AudioSource audioSource =
+            soundObject.AddComponent<AudioSource>();
+
+        audioSource.clip = explosionSound;
+        audioSource.volume = explosionVolume;
+        audioSource.spatialBlend = 0f;
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+
+        audioSource.Play();
+
+        // Remove the sound object after playback
+        Destroy(soundObject, explosionSound.length + 0.1f);
     }
 
     private void OnDrawGizmosSelected()
