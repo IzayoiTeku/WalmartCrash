@@ -140,6 +140,13 @@ public class TNTCrate : MonoBehaviour
 
         foreach (Collider nearby in nearbyObjects)
         {
+            // Destroy nearby collectible fruit
+            CollectibleFruit fruit = nearby.GetComponentInParent<CollectibleFruit>();
+            if (fruit != null)
+            {
+                Destroy(fruit.gameObject);
+                continue;
+            }
             // Break nearby wooden crates
             BreakableCrate crate =
                 nearby.GetComponentInParent<BreakableCrate>();
