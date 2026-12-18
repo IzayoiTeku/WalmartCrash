@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 
 public class TNTCrate : MonoBehaviour
 {
@@ -12,8 +13,8 @@ public class TNTCrate : MonoBehaviour
     public float bounceForce = 6f;
     public int countdownSeconds = 3;
 
-    private bool activated;
-    private bool exploded;
+    private bool activated = false;
+    private bool exploded = false;
 
     private Renderer crateRenderer;
     private Material originalMaterial;
@@ -68,6 +69,7 @@ public class TNTCrate : MonoBehaviour
 
                 Rigidbody rb = player.GetComponent<Rigidbody>();
 
+                // Bounce the player upward
                 if (rb != null)
                 {
                     rb.linearVelocity = new Vector3(
@@ -93,14 +95,16 @@ public class TNTCrate : MonoBehaviour
                 countdownText.fontSize = 50;
             }
 
-            // Flash faster as the countdown approaches zero
+            // Flash faster during the final second
             int flashes = i == 1 ? 5 : 2;
             float interval = 1f / (flashes * 2);
 
             for (int j = 0; j < flashes; j++)
             {
                 if (flashMaterial != null)
+                {
                     crateRenderer.sharedMaterial = flashMaterial;
+                }
 
                 yield return new WaitForSeconds(interval);
 
@@ -117,11 +121,31 @@ public class TNTCrate : MonoBehaviour
     {
         if (exploded) return;
 
+        // Prevent multiple life deductions from chain explosions
+        HashSet<PlayerLives> affectedPlayers =
+            new HashSet<PlayerLives>();
+
+        ExplodeChain(affectedPlayers);
+
+        foreach (PlayerLives player in affectedPlayers)
+        {
+            if (player != null)
+            {
+                player.LoseLife();
+            }
+        }
+    }
+
+    private void ExplodeChain(HashSet<PlayerLives> affectedPlayers)
+    {
+        if (exploded) return;
+
         exploded = true;
         StopAllCoroutines();
 
         Vector3 center = GetComponent<Collider>().bounds.center;
 
+        // Spawn explosion particles
         if (explosionEffect != null)
         {
             GameObject effect = Instantiate(
@@ -133,20 +157,25 @@ public class TNTCrate : MonoBehaviour
             Destroy(effect, 3f);
         }
 
-        Collider[] nearbyObjects =
-            Physics.OverlapSphere(center, explosionRadius);
-
-        PlayerRespawn playerToRespawn = null;
+        Collider[] nearbyObjects = Physics.OverlapSphere(
+            center,
+            explosionRadius,
+            ~0,
+            QueryTriggerInteraction.Collide
+        );
 
         foreach (Collider nearby in nearbyObjects)
         {
-            // Destroy nearby collectible fruit
-            CollectibleFruit fruit = nearby.GetComponentInParent<CollectibleFruit>();
+            // Destroy nearby floating fruit
+            CollectibleFruit fruit =
+                nearby.GetComponentInParent<CollectibleFruit>();
+
             if (fruit != null)
             {
                 Destroy(fruit.gameObject);
                 continue;
             }
+
             // Break nearby wooden crates
             BreakableCrate crate =
                 nearby.GetComponentInParent<BreakableCrate>();
@@ -162,22 +191,17 @@ public class TNTCrate : MonoBehaviour
 
             if (otherTNT != null && otherTNT != this)
             {
-                otherTNT.Explode();
+                otherTNT.ExplodeChain(affectedPlayers);
             }
 
-            // Detect the player
-            PlayerRespawn player =
-                nearby.GetComponentInParent<PlayerRespawn>();
+            // Detect players inside the explosion
+            PlayerLives player =
+                nearby.GetComponentInParent<PlayerLives>();
 
             if (player != null)
             {
-                playerToRespawn = player;
+                affectedPlayers.Add(player);
             }
-        }
-
-        if (playerToRespawn != null)
-        {
-            playerToRespawn.Respawn();
         }
 
         Destroy(gameObject);
