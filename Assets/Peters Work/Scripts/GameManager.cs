@@ -9,30 +9,35 @@ public class GameManager : MonoBehaviour
     public GameObject WinObject;
     public GameObject LoseObject;
     public GameObject HTPObject;
+
+    public GemTracker gemTracker;
+
     public static bool Paused = false;
     private bool GameEnded = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         PauseObject.SetActive(false);
         WinObject.SetActive(false);
         LoseObject.SetActive(false);
         HTPObject.SetActive(false);
+
         Time.timeScale = 1f;
         Paused = false;
         GameEnded = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(GameEnded)
+        if (GameEnded)
         {
             return;
         }
-        if(Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+
+        if (Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if(Paused)
+            if (Paused)
             {
                 Resume();
             }
@@ -45,60 +50,83 @@ public class GameManager : MonoBehaviour
 
     public void Pause()
     {
-        if(GameEnded)
+        if (GameEnded)
         {
             return;
         }
+
         PauseObject.SetActive(true);
         HTPObject.SetActive(false);
+
         Time.timeScale = 0f;
-        Paused  = true;
+        Paused = true;
     }
+
     public void Resume()
     {
-        if(GameEnded)
+        if (GameEnded)
         {
             return;
         }
+
         PauseObject.SetActive(false);
+
         Time.timeScale = 1f;
         Paused = false;
     }
+
     public void Win()
     {
-        if(GameEnded)
+        if (GameEnded)
         {
             return;
         }
+
         GameEnded = true;
+
+        // Award the green gem for completing the level
+        if (gemTracker != null)
+        {
+            gemTracker.AwardGreenGem();
+        }
+
         WinObject.SetActive(true);
+
         Time.timeScale = 0f;
         Paused = true;
     }
+
     public void Lose()
     {
-        if(GameEnded)
+        if (GameEnded)
         {
             return;
         }
+
         GameEnded = true;
+
         LoseObject.SetActive(true);
+
         Time.timeScale = 0f;
         Paused = true;
     }
+
     public void Menu()
     {
         SceneManager.LoadScene("MainMenu");
     }
+
     public void Play()
     {
         SceneManager.LoadScene("Layth_Level");
     }
+
     public void HowToPlayScene()
     {
         HTPObject.SetActive(true);
-        PauseObject.SetActive(false);  
+        PauseObject.SetActive(false);
     }
+
     public void ExitGame()
     {
         Application.Quit();
