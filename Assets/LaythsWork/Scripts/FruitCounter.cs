@@ -9,6 +9,20 @@ public class FruitCounter : MonoBehaviour
     public TMP_Text counterText;
     public RectTransform fruitIcon;
 
+    [Header("Fruit Sound Effects")]
+    public AudioClip pickupSound;
+
+    [Range(0f, 1f)]
+    public float pickupVolume = 0.5f;
+
+    [Header("Crate Sound Effects")]
+    public AudioClip crateBreakSound;
+
+    [Range(0f, 1f)]
+    public float crateBreakVolume = 0.6f;
+
+    private AudioSource audioSource;
+
     private int fruitCount = 0;
 
     private Coroutine bounceRoutine;
@@ -16,14 +30,33 @@ public class FruitCounter : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
+        // Create audio source
+        audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
+        audioSource.loop = false;
+
         UpdateCounter();
     }
 
     public void AddFruit()
     {
         fruitCount++;
+
         UpdateCounter();
 
+        // Play fruit pickup sound
+        if (pickupSound != null)
+        {
+            audioSource.PlayOneShot(
+                pickupSound,
+                pickupVolume
+            );
+        }
+
+        // Animate fruit icon
         if (fruitIcon != null)
         {
             if (bounceRoutine != null)
@@ -32,6 +65,19 @@ public class FruitCounter : MonoBehaviour
             bounceRoutine = StartCoroutine(BounceIcon());
         }
     }
+
+    // Play crate breaking sound
+    public void PlayCrateSound()
+    {
+        if (crateBreakSound != null)
+        {
+            audioSource.PlayOneShot(
+                crateBreakSound,
+                crateBreakVolume
+            );
+        }
+    }
+
     public int GetFruitCount()
     {
         return fruitCount;
@@ -39,7 +85,7 @@ public class FruitCounter : MonoBehaviour
 
     private void UpdateCounter()
     {
-        counterText.text = "× " + fruitCount;
+        counterText.text = "\u00D7 " + fruitCount;
     }
 
     private IEnumerator BounceIcon()
@@ -52,7 +98,9 @@ public class FruitCounter : MonoBehaviour
             timer += Time.deltaTime;
 
             float t = Mathf.Clamp01(timer / duration);
-            float scale = 1f + Mathf.Sin(t * Mathf.PI) * 0.35f;
+
+            float scale =
+                1f + Mathf.Sin(t * Mathf.PI) * 0.35f;
 
             fruitIcon.localScale = Vector3.one * scale;
 
