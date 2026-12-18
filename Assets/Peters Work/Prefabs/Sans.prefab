@@ -141,7 +141,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
   bounceForce: 7
-  deathEffect: {fileID: 0}
+  deathEffect: {fileID: 1337198075554910, guid: 25c7aa9ad705fe143a4d71c1c8deb7d4, type: 3}
 --- !u!114 &283406261900367105
 MonoBehaviour:
   m_ObjectHideFlags: 0

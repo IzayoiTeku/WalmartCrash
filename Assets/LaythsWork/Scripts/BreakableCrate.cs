@@ -1,37 +1,47 @@
 using UnityEngine;
 
+
 public class BreakableCrate : MonoBehaviour
 {
     public GameObject breakEffectPrefab;
     public GameObject fruitPrefab;
     public float bounceForce = 6f;
 
+
     private bool isBroken;
+
 
     private void OnCollisionEnter(Collision collision)
     {
         TryBreak(collision);
     }
 
+
     private void OnCollisionStay(Collision collision)
     {
         TryBreak(collision);
     }
 
+
     private void TryBreak(Collision collision)
     {
         if (isBroken) return;
 
+
         PlayerMovement player =
             collision.gameObject.GetComponentInParent<PlayerMovement>();
 
+
         if (player == null) return;
+
 
         Rigidbody rb = player.GetComponent<Rigidbody>();
         CapsuleCollider body = player.GetComponent<CapsuleCollider>();
         Collider crate = GetComponent<Collider>();
 
+
         bool jumpedOn = false;
+
 
         // Check whether the player's body landed on top
         foreach (ContactPoint contact in collision.contacts)
@@ -46,10 +56,13 @@ public class BreakableCrate : MonoBehaviour
             }
         }
 
+
         // Only break when spinning or landing on top
         if (!player.IsSpinning && !jumpedOn) return;
 
+
         isBroken = true;
+
 
         // Bounce the player upward
         if (jumpedOn && rb != null)
@@ -63,18 +76,22 @@ public class BreakableCrate : MonoBehaviour
             BreakCrate();
 }
 
+
         public void BreakFromExplosion()
         {
             if (isBroken) return;
+
 
                 isBroken = true;
                 BreakCrate();
         }
 
+
         private void BreakCrate()
     {
     Collider crate = GetComponent<Collider>();
         Vector3 spawnPosition = crate.bounds.center;
+
 
         // Spawn wooden debris
         if (breakEffectPrefab != null)
@@ -86,6 +103,7 @@ public class BreakableCrate : MonoBehaviour
             );
         }
 
+
         // Spawn fruit
         if (fruitPrefab != null)
         {
@@ -96,9 +114,12 @@ public class BreakableCrate : MonoBehaviour
                 fruitPrefab.transform.rotation
             );
 
+
             fruit.GetComponent<CollectibleFruit>()?.PopOut();
         }
+
 
         Destroy(gameObject);
     }
 }
+
