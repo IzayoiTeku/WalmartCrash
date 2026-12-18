@@ -3,7 +3,7 @@ using TMPro;
 
 public class LevelProgress : MonoBehaviour
 {
-    public int totalFruit = 65;
+    public int totalFruit = 66;
 
     public int gemsEarned = 0;
 
