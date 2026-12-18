@@ -60,7 +60,20 @@ public class BreakableCrate : MonoBehaviour
                 rb.linearVelocity.z
             );
         }
+            BreakCrate();
+}
 
+        public void BreakFromExplosion()
+        {
+            if (isBroken) return;
+
+                isBroken = true;
+                BreakCrate();
+        }
+
+        private void BreakCrate()
+    {
+    Collider crate = GetComponent<Collider>();
         Vector3 spawnPosition = crate.bounds.center;
 
         // Spawn wooden debris

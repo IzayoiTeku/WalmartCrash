@@ -2441,6 +2441,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &91422806
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10799,7 +10800,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -14904,6 +14905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &566381751
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18659,6 +18661,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &727839586
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28437,6 +28440,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1150785551
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -30007,6 +30011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1264045389
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31779,6 +31784,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1362136963
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -37875,6 +37881,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1640059176
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -39585,6 +39592,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1675486621
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -40040,6 +40048,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1694184575
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -40182,6 +40191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &1694244236
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -47531,6 +47541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &2107834661
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -48081,6 +48092,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableCrate
   breakEffectPrefab: {fileID: 6730012300385364622, guid: c2072dd257e67184f99083942e850daf, type: 3}
   fruitPrefab: {fileID: 2786467028913088064, guid: 3c31b72605999d24b9aff32128a7255c, type: 3}
+  bounceForce: 6
 --- !u!65 &2124830287
 BoxCollider:
   m_ObjectHideFlags: 0
