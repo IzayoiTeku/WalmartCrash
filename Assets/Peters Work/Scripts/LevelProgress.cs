@@ -3,9 +3,8 @@ using TMPro;
 
 public class LevelProgress : MonoBehaviour
 {
-    public int totalFruit = 66;
-
-    public int gemsEarned = 0;
+    public int totalFruit;
+    public int gemsEarned;
 
     [Header("Win Screen UI")]
     public TMP_Text fruitResultText;
@@ -18,25 +17,37 @@ public class LevelProgress : MonoBehaviour
         if (levelCompleted)
             return;
 
-        levelCompleted = true;
+        GemTracker gemTracker =
+            FindAnyObjectByType<GemTracker>();
 
-        int collectedFruit = FruitCounter.Instance.GetFruitCount();
-
-        // 1 gem for beating the level
-        gemsEarned = 1;
-
-        // 1 extra gem for collecting all fruit
-        if (collectedFruit >= totalFruit)
+        if (gemTracker == null ||
+            FruitCounter.Instance == null)
         {
-            gemsEarned++;
+            Debug.LogError("Missing GemTracker or FruitCounter!");
+            return;
         }
 
+        levelCompleted = true;
+
+        // Get collected fruits
+        int collectedFruit =
+            FruitCounter.Instance.GetFruitCount();
+
+        // Get total fruits including crates
+        totalFruit = gemTracker.GetFruitGoal();
+
+        // Get actual collected gems
+        gemsEarned = gemTracker.GetGemCount();
+
+        // Update win screen
         fruitResultText.text =
             ": " + collectedFruit + "/" + totalFruit;
 
         gemResultText.text =
-            ": " + gemsEarned + "/2";
+            ": " + gemsEarned + "/3";
 
-        //Debug.Log("Level completed. Gems earned: " + gemsEarned);
+        Debug.Log("Level completed!");
+        Debug.Log("Fruits: " + collectedFruit + "/" + totalFruit);
+        Debug.Log("Gems: " + gemsEarned + "/3");
     }
 }
