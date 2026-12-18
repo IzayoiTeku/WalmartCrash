@@ -64,15 +64,19 @@ public class EnemyCollision : MonoBehaviour
 
     private void Die()
     {
-        isDead = true;
+    isDead = true;
 
-        if (deathEffect != null)
+    if (deathEffect != null)
         {
-            Instantiate(deathEffect,
-                transform.position,
-                deathEffect.transform.rotation);
+        GameObject effect = Instantiate(
+            deathEffect,
+            transform.position,
+            deathEffect.transform.rotation
+        );
+
+        Destroy(effect, 2f);
         }
 
-        Destroy(gameObject);
+    Destroy(gameObject);
     }
 }
