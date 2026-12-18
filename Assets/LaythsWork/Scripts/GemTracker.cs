@@ -189,4 +189,8 @@ public class GemTracker : MonoBehaviour
     {
         return gems;
     }
+    public int GetFruitGoal()
+    {
+    return goal;
+    }
 }
